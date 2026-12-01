@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ request.user.username }}'s Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow p-4">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">
+                    {{ request.user.username }}'s Profile
+                </h2>
+                <p><strong>📞 Phone:</strong> {{ profile.phoneno }}</p>
+                <p><strong>🏠 Address:</strong> {{ profile.address }}</p>
+                <p><strong>🏙️ City:</strong> {{ profile.city }}</p>
+                <p><strong>📮 Postal Code:</strong> {{ profile.postalcode }}</p>
+
+                <div class="d-flex justify-content-between mt-4">
+                    
+                    <a href="{% url 'logout' %}" class="btn btn-danger"> Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form method="post">
+    {% csrf_token %}
+    <h5>Select Payment Method:</h5>
+
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="payment_method" value="COD" id="cod" checked>
+        <label class="form-check-label" for="cod">Cash on Delivery (COD)</label>
+    </div>
+
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="payment_method" value="JAZZ" id="jazzcash">
+        <label class="form-check-label" for="jazzcash">JazzCash</label>
+    </div>
+
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="payment_method" value="EASY" id="easypaisa">
+        <label class="form-check-label" for="easypaisa">EasyPaisa</label>
+    </div>
+
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="payment_method" value="CARD" id="card">
+        <label class="form-check-label" for="card">Debit/Credit Card</label>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Proceed to Payment</button>
+</form>
+
+{% endblock %}

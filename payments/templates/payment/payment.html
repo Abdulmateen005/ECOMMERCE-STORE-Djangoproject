@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Payment for Order #{{ order.id }}</h2>
+    <p>Total: Rs {{ order.total_price|floatformat:2 }}</p>
+
+    {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="payment_method" id="payment_method_input" value="{{ order.payment_method }}">
+
+        <div class="mb-3">
+            <label>Select Payment Method:</label><br/>
+            <select id="method" name="payment_method" class="form-select">
+                <option value="COD" {% if order.payment_method ==  'COD' %}selected{% endif %}>Cash on Delivery</option>
+                <option value="JAZZ" {% if order.payment_method == 'JAZZCASH' %}selected{% endif %}>JazzCash</option>
+                <option value="EASY" {% if order.payment_method ==  'EASYPAISA' %}selected{% endif %}>EasyPaisa</option>
+                <option value="CARD" {% if order.payment_method ==  'CARD' %}selected{% endif %}>Card</option>
+            </select>
+        </div>
+
+        <div id="tx-box" style="display:none;">
+            <label>Transaction ID</label>
+            <input type="text" name="transaction_id" class="form-control mb-2" placeholder="Enter tx id from JazzCash/EasyPaisa">
+        </div>
+
+        <div id="card-box" style="display:none;">
+            <!-- If you integrate Stripe, replace with Stripe elements -->
+            <label>Card (demo)</label>
+            <input type="text" name="card_number" placeholder="Card Number" class="form-control mb-2">
+            <input type="text" name="card_exp" placeholder="MM/YY" class="form-control mb-2">
+            <input type="text" name="card_cvv" placeholder="CVV" class="form-control mb-2">
+            <input type="hidden" name="card_tx_id" value="CARDMOCK123">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Confirm Payment</button>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+    const method = document.getElementById('method');
+    const txBox = document.getElementById('tx-box');
+    const cardBox = document.getElementById('card-box');
+
+    function updateBoxes(){
+        const v = method.value;
+        txBox.style.display = (v === 'JAZZ' || v === 'EASY') ? 'block' : 'none';
+        cardBox.style.display = (v === 'CARD') ? 'block' : 'none';
+    }
+    method.addEventListener('change', updateBoxes);
+    updateBoxes();
+});
+</script>
+{% endblock %}
